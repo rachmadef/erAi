@@ -2,10 +2,8 @@ import { useState } from 'react';
 import {
   Check,
   LogOut,
-  MessageSquare,
   Pencil,
   Plus,
-  Sparkles,
   Trash2,
   X,
 } from 'lucide-react';
@@ -48,55 +46,54 @@ export default function Sidebar({
   };
 
   const content = (
-    <div className="safe-top safe-bottom flex h-full w-72 flex-col border-r border-slate-800/80 bg-slate-900">
-      {/* Header brand */}
-      <div className="flex items-center justify-between px-4 py-3.5">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm">
-            <Sparkles className="h-4 w-4" />
-          </div>
-          <div>
-            <h1 className="text-sm font-semibold tracking-tight text-white">ErAi</h1>
-            <p className="text-[11px] text-slate-400">Self-hosted AI Chat</p>
-          </div>
+    <div className="safe-top safe-bottom flex h-full w-[264px] flex-col border-r border-[#e5e5e0] bg-[#f6f6f4]">
+      {/* Brand */}
+      <div className="flex items-center justify-between px-4 pb-3 pt-4">
+        <div className="flex items-center gap-2">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#1f3a5f] text-[13px] font-semibold text-white">
+            E
+          </span>
+          <span className="text-[15px] font-semibold tracking-tight text-[#18181b]">
+            ErAi
+          </span>
         </div>
         <button
           type="button"
           onClick={onClose}
           aria-label="Tutup menu"
-          className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white md:hidden"
+          className="rounded-lg p-1.5 text-[#6b7280] hover:bg-[#ecece8] hover:text-[#18181b] md:hidden"
         >
-          <X className="h-5 w-5" />
+          <X className="h-4 w-4" />
         </button>
       </div>
 
-      {/* Tombol Chat Baru */}
-      <div className="px-3 pb-3">
+      {/* Chat baru */}
+      <div className="px-3 pb-4">
         <button
           type="button"
           onClick={() => {
             onNewChat();
             onClose();
           }}
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-600/15 px-3 py-2.5 text-sm font-medium text-emerald-300 transition hover:bg-emerald-600/25 active:scale-[0.99]"
+          className="flex w-full items-center gap-2 rounded-xl border border-[#e5e5e0] bg-white px-3 py-2 text-[13px] font-medium text-[#18181b] transition hover:border-[#d4d4ce] hover:bg-[#fafaf8]"
         >
-          <Plus className="h-4 w-4" />
+          <Plus className="h-4 w-4 text-[#1f3a5f]" />
           <span>Chat baru</span>
         </button>
       </div>
 
-      {/* Riwayat */}
-      <div className="flex-1 overflow-y-auto px-3">
-        <p className="mb-2 px-2 text-[11px] font-medium uppercase tracking-wider text-slate-500">
-          Riwayat
+      {/* Daftar percakapan */}
+      <div className="flex-1 overflow-y-auto px-2.5">
+        <p className="mb-1.5 px-2 text-[12px] font-medium text-[#6b7280]">
+          Percakapan
         </p>
 
         {sessions.length === 0 ? (
-          <p className="px-2 py-6 text-center text-xs text-slate-500">
+          <p className="px-2 py-6 text-[13px] text-[#8b8e94]">
             Belum ada percakapan.
           </p>
         ) : (
-          <ul className="space-y-1 pb-4">
+          <ul className="space-y-0.5 pb-4">
             {sessions.map((s) => {
               const isActive = s.id === activeId;
               const isEditing = editingId === s.id;
@@ -107,7 +104,7 @@ export default function Sidebar({
                   {isEditing ? (
                     <form
                       onSubmit={(e) => submitEdit(s.id, e)}
-                      className="flex items-center gap-1 rounded-xl bg-slate-800 p-1.5"
+                      className="flex items-center gap-1 rounded-lg bg-white p-1 ring-1 ring-[#1f3a5f]/40"
                     >
                       <input
                         autoFocus
@@ -116,32 +113,34 @@ export default function Sidebar({
                         maxLength={120}
                         onChange={(e) => setEditTitle(e.target.value)}
                         onKeyDown={(e) => e.key === 'Escape' && setEditingId(null)}
-                        className="min-w-0 flex-1 rounded-lg bg-slate-900 px-2 py-1 text-sm text-white outline-none ring-1 ring-emerald-500/50"
+                        className="min-w-0 flex-1 bg-transparent px-2 py-1 text-[13px] text-[#18181b] outline-none"
                       />
                       <button
                         type="submit"
                         aria-label="Simpan judul"
-                        className="rounded-lg p-1.5 text-emerald-400 hover:bg-slate-700"
+                        className="rounded p-1 text-[#1f3a5f] hover:bg-[#eef2f6]"
                       >
-                        <Check className="h-4 w-4" />
+                        <Check className="h-3.5 w-3.5" />
                       </button>
                       <button
                         type="button"
                         onClick={() => setEditingId(null)}
                         aria-label="Batal"
-                        className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-700"
+                        className="rounded p-1 text-[#6b7280] hover:bg-[#f6f6f4]"
                       >
-                        <X className="h-4 w-4" />
+                        <X className="h-3.5 w-3.5" />
                       </button>
                     </form>
                   ) : isConfirming ? (
-                    <div className="flex items-center justify-between gap-2 rounded-xl border border-rose-500/40 bg-rose-950/50 px-3 py-2">
-                      <span className="truncate text-xs text-rose-200">Hapus sesi ini?</span>
+                    <div className="flex items-center justify-between gap-2 rounded-lg bg-[#fef2f2] px-2.5 py-2 ring-1 ring-[#fecaca]">
+                      <span className="truncate text-[12px] font-medium text-[#991b1b]">
+                        Hapus?
+                      </span>
                       <div className="flex shrink-0 items-center gap-1">
                         <button
                           type="button"
                           onClick={(e) => handleConfirmDelete(s.id, e)}
-                          className="rounded-md bg-rose-600 px-2 py-1 text-[11px] font-medium text-white hover:bg-rose-500"
+                          className="rounded bg-[#b91c1c] px-2 py-0.5 text-[11px] font-medium text-white hover:bg-[#991b1b]"
                         >
                           Ya
                         </button>
@@ -151,7 +150,7 @@ export default function Sidebar({
                             e.stopPropagation();
                             setConfirmDeleteId(null);
                           }}
-                          className="rounded-md bg-slate-800 px-2 py-1 text-[11px] text-slate-300 hover:bg-slate-700"
+                          className="rounded bg-white px-2 py-0.5 text-[11px] text-[#52525b] ring-1 ring-[#e5e5e0] hover:bg-[#f6f6f4]"
                         >
                           Batal
                         </button>
@@ -163,20 +162,19 @@ export default function Sidebar({
                         onSelect(s.id);
                         onClose();
                       }}
-                      className={`group flex cursor-pointer items-center gap-2 rounded-xl px-2.5 py-2 text-sm transition ${
+                      className={`group flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-2 text-[13px] transition ${
                         isActive
-                          ? 'bg-slate-800 text-white'
-                          : 'text-slate-300 hover:bg-slate-800/60 hover:text-white'
+                          ? 'bg-[#e9e9e3] font-medium text-[#18181b]'
+                          : 'text-[#3f3f46] hover:bg-[#ecece7] hover:text-[#18181b]'
                       }`}
                     >
-                      <MessageSquare className="h-4 w-4 shrink-0 text-slate-500" />
                       <span className="min-w-0 flex-1 truncate">{s.title}</span>
                       <div className="flex shrink-0 items-center gap-0.5 opacity-100 md:opacity-0 md:group-hover:opacity-100">
                         <button
                           type="button"
                           onClick={(e) => startEdit(s, e)}
                           aria-label="Ganti judul"
-                          className="rounded-md p-1 text-slate-400 hover:bg-slate-700 hover:text-white"
+                          className="rounded p-1 text-[#6b7280] hover:bg-white hover:text-[#18181b]"
                         >
                           <Pencil className="h-3.5 w-3.5" />
                         </button>
@@ -187,8 +185,8 @@ export default function Sidebar({
                             setEditingId(null);
                             setConfirmDeleteId(s.id);
                           }}
-                          aria-label="Hapus sesi"
-                          className="rounded-md p-1 text-slate-400 hover:bg-rose-500/20 hover:text-rose-300"
+                          aria-label="Hapus percakapan"
+                          className="rounded p-1 text-[#6b7280] hover:bg-[#fee2e2] hover:text-[#b91c1c]"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -202,22 +200,21 @@ export default function Sidebar({
         )}
       </div>
 
-      {/* Footer akun */}
-      <div className="border-t border-slate-800/80 p-3">
-        <div className="flex items-center gap-2.5 rounded-xl bg-slate-950/60 px-3 py-2.5">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-800 text-xs font-semibold uppercase text-emerald-400">
+      {/* Akun */}
+      <div className="border-t border-[#e5e5e0] px-3 py-3">
+        <div className="flex items-center gap-2.5 px-1">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1f3a5f] text-[11px] font-semibold uppercase text-white">
             {user?.email?.charAt(0) || 'U'}
           </div>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-xs font-medium text-slate-200">{user?.email}</p>
-            <p className="text-[10px] text-slate-500">Akun aktif</p>
-          </div>
+          <p className="min-w-0 flex-1 truncate text-[12px] font-medium text-[#3f3f46]">
+            {user?.email}
+          </p>
           <button
             type="button"
             onClick={onLogout}
             title="Keluar"
             aria-label="Keluar"
-            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-rose-300"
+            className="rounded-lg p-1.5 text-[#6b7280] transition hover:bg-[#ecece7] hover:text-[#b91c1c]"
           >
             <LogOut className="h-4 w-4" />
           </button>
@@ -228,18 +225,16 @@ export default function Sidebar({
 
   return (
     <>
-      {/* Desktop sidebar tetap */}
       <aside className="hidden h-full md:block">{content}</aside>
 
-      {/* Mobile drawer */}
       {open && (
         <div className="fixed inset-0 z-40 flex md:hidden">
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-black/25 backdrop-blur-[1px]"
             onClick={onClose}
             aria-hidden="true"
           />
-          <aside className="relative z-50 h-full shadow-2xl">{content}</aside>
+          <aside className="relative z-50 h-full shadow-xl">{content}</aside>
         </div>
       )}
     </>

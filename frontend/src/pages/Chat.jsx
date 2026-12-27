@@ -1,16 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  AlertCircle,
-  Loader2,
-  Menu,
-  RefreshCw,
-  Sparkles,
-  WifiOff,
-} from 'lucide-react';
+import { AlertCircle, Loader2, Menu, RefreshCw, WifiOff } from 'lucide-react';
 import Sidebar from '../components/Sidebar.jsx';
 import ChatBubble from '../components/ChatBubble.jsx';
 import Composer from '../components/Composer.jsx';
 import { api, formatApiError } from '../services/api.js';
+
+const STARTER_PROMPTS = [
+  'Buatkan ringkasan cara kerja REST API',
+  'Ide konten video pendek edukasi',
+  'Jelaskan perbedaan SQL dan NoSQL secara singkat',
+];
 
 export default function Chat({ token, user, onLogout, onUnauthorized }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -203,7 +202,7 @@ export default function Chat({ token, user, onLogout, onUnauthorized }) {
   const activeSession = sessions.find((s) => s.id === activeId);
 
   return (
-    <div className="flex h-dvh w-full overflow-hidden bg-slate-950 text-slate-100">
+    <div className="flex h-dvh w-full max-w-full overflow-hidden bg-white text-[#18181b]">
       <Sidebar
         open={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
@@ -217,91 +216,89 @@ export default function Chat({ token, user, onLogout, onUnauthorized }) {
         onLogout={onLogout}
       />
 
-      <main className="flex min-w-0 flex-1 flex-col">
-        {/* Header atas */}
-        <header className="safe-top flex shrink-0 items-center justify-between border-b border-slate-800/80 bg-slate-950/90 px-3 py-3 backdrop-blur sm:px-4">
-          <div className="flex min-w-0 items-center gap-2.5">
+      <main className="flex w-full min-w-0 max-w-full flex-1 flex-col overflow-hidden bg-white">
+        {/* Header tenang & bersih */}
+        <header className="safe-top flex h-13 w-full max-w-full shrink-0 items-center justify-between gap-2 overflow-hidden border-b border-[#f0f0ec] px-3 sm:px-6">
+          <div className="flex min-w-0 flex-1 items-center gap-2">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Buka menu"
-              className="rounded-lg p-1.5 text-slate-300 hover:bg-slate-800 hover:text-white md:hidden"
+              className="shrink-0 rounded-lg p-1.5 text-[#52525b] hover:bg-[#f6f6f4] hover:text-[#18181b] md:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <h2 className="truncate text-sm font-semibold text-white sm:text-base">
-              {activeSession ? activeSession.title : 'ErAi Chat'}
+            <h2 className="min-w-0 flex-1 truncate text-[14px] font-medium text-[#18181b]">
+              {activeSession ? activeSession.title : 'ErAi'}
             </h2>
           </div>
 
-          <div className="flex items-center gap-2">
-            {!serverOnline && (
-              <button
-                type="button"
-                onClick={async () => {
-                  const ok = await checkHealth();
-                  if (ok) loadSessions();
-                }}
-                className="flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-950/50 px-2.5 py-1 text-[11px] font-medium text-amber-300 hover:bg-amber-900/50"
-              >
-                <WifiOff className="h-3.5 w-3.5" />
-                <span>Offline — Coba lagi</span>
-              </button>
-            )}
-            {serverOnline && (
-              <span className="flex items-center gap-1.5 rounded-full bg-emerald-950/60 px-2.5 py-1 text-[11px] font-medium text-emerald-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                Online
-              </span>
-            )}
-          </div>
+          {!serverOnline && (
+            <button
+              type="button"
+              onClick={async () => {
+                const ok = await checkHealth();
+                if (ok) loadSessions();
+              }}
+              className="flex shrink-0 items-center gap-1.5 rounded-full bg-[#fef3c7] px-2.5 py-1 text-[11px] font-medium text-[#92400e] hover:bg-[#fde68a]"
+            >
+              <WifiOff className="h-3.5 w-3.5" />
+              <span>Terputus</span>
+            </button>
+          )}
         </header>
 
         {/* Area pesan */}
-        <div className="flex-1 overflow-y-auto px-3 py-5 sm:px-6">
-          <div className="mx-auto flex max-w-3xl flex-col gap-4">
+        <div className="w-full min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-3 py-5 sm:px-6 sm:py-6">
+          <div className="mx-auto flex w-full min-w-0 max-w-[720px] flex-col gap-6">
             {loadingSessions || loadingMessages ? (
-              <div className="flex flex-col items-center justify-center py-20 text-slate-500">
-                <Loader2 className="mb-2 h-6 w-6 animate-spin text-emerald-500" />
-                <p className="text-xs">Memuat percakapan...</p>
+              <div className="flex flex-col items-center justify-center py-24 text-[#6b7280]">
+                <Loader2 className="mb-2 h-5 w-5 animate-spin text-[#1f3a5f]" />
+                <p className="text-[13px]">Memuat percakapan...</p>
               </div>
             ) : messages.length === 0 ? (
-              <div className="flex flex-col items-center justify-center px-4 py-20 text-center">
-                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 text-emerald-400 ring-1 ring-emerald-500/30">
-                  <Sparkles className="h-7 w-7" />
-                </div>
-                <h3 className="text-lg font-semibold text-white">Ada yang bisa dibantu?</h3>
-                <p className="mt-1.5 max-w-sm text-sm text-slate-400">
-                  Kirim pertanyaan pertama Anda. Semua riwayat tersimpan otomatis dan sinkron antara website dan Android.
+              <div className="flex w-full min-w-0 flex-col items-start justify-center py-12 sm:py-24">
+                <h3 className="text-2xl font-semibold tracking-tight text-[#18181b]">
+                  Mau bahas apa hari ini?
+                </h3>
+                <p className="mt-2 max-w-md text-[14px] leading-relaxed text-[#6b7280]">
+                  Tulis pertanyaan Anda di bawah atau mulai dari salah satu contoh ini.
                 </p>
+                <div className="mt-6 flex w-full flex-wrap gap-2">
+                  {STARTER_PROMPTS.map((prompt) => (
+                    <button
+                      key={prompt}
+                      type="button"
+                      onClick={() => sendMessageText(prompt)}
+                      className="max-w-full rounded-xl border border-[#e5e5e0] bg-[#f6f6f4] px-3.5 py-2 text-left text-[13px] break-words text-[#3f3f46] transition hover:border-[#d4d4ce] hover:bg-[#ecece7] hover:text-[#18181b]"
+                    >
+                      {prompt}
+                    </button>
+                  ))}
+                </div>
               </div>
             ) : (
               messages.map((msg) => <ChatBubble key={msg.id} message={msg} />)
             )}
 
             {sending && (
-              <div className="flex items-center gap-3">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white">
-                  <Sparkles className="h-4 w-4" />
-                </div>
-                <div className="flex items-center gap-2 rounded-2xl rounded-bl-md border border-slate-800 bg-slate-900 px-4 py-3 text-sm text-slate-400">
-                  <Loader2 className="h-4 w-4 animate-spin text-emerald-400" />
-                  <span>ErAi sedang berpikir...</span>
-                </div>
+              <div className="flex items-center gap-2 py-1 text-[14px] text-[#6b7280]">
+                <Loader2 className="h-4 w-4 animate-spin text-[#1f3a5f]" />
+                <span>Menyusun jawaban...</span>
               </div>
             )}
 
             {error && (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-500/40 bg-rose-950/40 px-4 py-3 text-xs text-rose-200">
-                <div className="flex items-center gap-2">
-                  <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
-                  <span>{error}</span>
+              <div className="flex w-full min-w-0 flex-wrap items-center justify-between gap-3 rounded-xl border border-[#fecaca] bg-[#fef2f2] px-4 py-3 text-[13px] text-[#991b1b]">
+                <div className="flex min-w-0 items-center gap-2">
+                  <AlertCircle className="h-4 w-4 shrink-0 text-[#b91c1c]" />
+                  <span className="break-words">{error}</span>
                 </div>
                 {pendingRetry && (
                   <button
                     type="button"
                     onClick={() => sendMessageText(pendingRetry)}
-                    className="flex items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-rose-500"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#b91c1c] px-3 py-1.5 text-[12px] font-medium text-white hover:bg-[#991b1b]"
                   >
                     <RefreshCw className="h-3.5 w-3.5" />
                     Coba lagi

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Loader2, Sparkles } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { api, formatApiError } from '../services/api.js';
 
 export default function Register({ onAuth }) {
@@ -40,27 +40,29 @@ export default function Register({ onAuth }) {
   };
 
   return (
-    <div className="safe-top safe-bottom flex min-h-dvh items-center justify-center bg-slate-950 px-4 py-8">
-      <div className="w-full max-w-sm rounded-2xl border border-slate-800 bg-slate-900/90 p-6 shadow-2xl sm:p-7">
-        <div className="mb-6 flex flex-col items-center text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-950/50">
-            <Sparkles className="h-6 w-6" />
-          </div>
-          <h1 className="text-xl font-semibold tracking-tight text-white">Daftar Akun ErAi</h1>
-          <p className="mt-1 text-xs text-slate-400">
-            Riwayat chat Anda akan tersinkron di web &amp; Android
+    <div className="safe-top safe-bottom flex min-h-dvh items-center justify-center bg-[#f6f6f4] px-4 py-8">
+      <div className="w-full max-w-[380px] rounded-2xl border border-[#e5e5e0] bg-white p-7 shadow-sm">
+        <div className="mb-6">
+          <span className="mb-4 flex h-9 w-9 items-center justify-center rounded-xl bg-[#1f3a5f] text-[15px] font-semibold text-white">
+            E
+          </span>
+          <h1 className="text-xl font-semibold tracking-tight text-[#18181b]">
+            Buat akun ErAi
+          </h1>
+          <p className="mt-1 text-[13px] text-[#6b7280]">
+            Riwayat percakapan otomatis tersinkron di semua perangkat.
           </p>
         </div>
 
         {error && (
-          <div className="mb-4 rounded-xl border border-rose-500/40 bg-rose-950/50 px-3.5 py-2.5 text-xs text-rose-200">
+          <div className="mb-4 rounded-xl border border-[#fecaca] bg-[#fef2f2] px-3.5 py-2.5 text-[13px] text-[#991b1b]">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="reg-email" className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label htmlFor="reg-email" className="mb-1.5 block text-[13px] font-medium text-[#3f3f46]">
               Email
             </label>
             <input
@@ -71,12 +73,12 @@ export default function Register({ onAuth }) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="nama@contoh.com"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/40"
+              className="w-full rounded-xl border border-[#e5e5e0] bg-white px-3.5 py-2.5 text-[14px] text-[#18181b] placeholder-[#a1a1aa] outline-none transition focus:border-[#1f3a5f] focus:ring-2 focus:ring-[#1f3a5f]/15"
             />
           </div>
 
           <div>
-            <label htmlFor="reg-password" className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label htmlFor="reg-password" className="mb-1.5 block text-[13px] font-medium text-[#3f3f46]">
               Kata sandi
             </label>
             <input
@@ -88,12 +90,12 @@ export default function Register({ onAuth }) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Minimal 8 karakter"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/40"
+              className="w-full rounded-xl border border-[#e5e5e0] bg-white px-3.5 py-2.5 text-[14px] text-[#18181b] placeholder-[#a1a1aa] outline-none transition focus:border-[#1f3a5f] focus:ring-2 focus:ring-[#1f3a5f]/15"
             />
           </div>
 
           <div>
-            <label htmlFor="reg-confirm" className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label htmlFor="reg-confirm" className="mb-1.5 block text-[13px] font-medium text-[#3f3f46]">
               Ulangi kata sandi
             </label>
             <input
@@ -105,24 +107,24 @@ export default function Register({ onAuth }) {
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}
               placeholder="Ketik ulang kata sandi"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/40"
+              className="w-full rounded-xl border border-[#e5e5e0] bg-white px-3.5 py-2.5 text-[14px] text-[#18181b] placeholder-[#a1a1aa] outline-none transition focus:border-[#1f3a5f] focus:ring-2 focus:ring-[#1f3a5f]/15"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-emerald-500 disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1f3a5f] px-4 py-2.5 text-[14px] font-medium text-white transition hover:bg-[#172d4b] disabled:opacity-60"
           >
             {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-            <span>Daftar</span>
+            <span>Buat akun</span>
           </button>
         </form>
 
-        <p className="mt-5 text-center text-xs text-slate-400">
+        <p className="mt-5 text-center text-[13px] text-[#6b7280]">
           Sudah punya akun?{' '}
-          <Link to="/login" className="font-medium text-emerald-400 hover:text-emerald-300">
-            Masuk di sini
+          <Link to="/login" className="font-medium text-[#1f3a5f] hover:underline">
+            Masuk
           </Link>
         </p>
       </div>
