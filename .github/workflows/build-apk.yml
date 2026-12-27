@@ -1,0 +1,80 @@
+name: Build ErAi Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: "URL HTTPS publik backend (contoh: https://erai.example.com)"
+        required: false
+        type: string
+  push:
+    branches:
+      - main
+    paths:
+      - "frontend/**"
+      - ".github/workflows/build-apk.yml"
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Configure VITE_API_BASE_URL
+        working-directory: frontend
+        env:
+          INPUT_URL: ${{ inputs.api_base_url }}
+          VAR_URL: ${{ vars.VITE_API_BASE_URL }}
+        run: |
+          API_URL="${INPUT_URL:-$VAR_URL}"
+          if [ -n "$API_URL" ]; then
+            echo "VITE_API_BASE_URL=$API_URL" > .env.android
+            echo "Configured VITE_API_BASE_URL=$API_URL"
+          else
+            echo "::warning::VITE_API_BASE_URL belum diisi. APK akan di-build tanpa base URL API publik."
+          fi
+
+      - name: Build web assets for Android
+        working-directory: frontend
+        run: npm run build -- --mode android
+
+      - name: Sync Capacitor Android
+        working-directory: frontend
+        run: npx cap sync android
+
+      - name: Make gradlew executable
+        working-directory: frontend/android
+        run: chmod +x gradlew
+
+      - name: Build Debug APK
+        working-directory: frontend/android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: erai-debug-apk
+          path: frontend/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
