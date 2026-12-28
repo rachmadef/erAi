@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { api, formatApiError } from '../services/api.js';
+import ServerUrlField from '../components/ServerUrlField.jsx';
 
 export default function Login({ onAuth }) {
   const navigate = useNavigate();
@@ -98,6 +99,8 @@ export default function Login({ onAuth }) {
             Buat akun
           </Link>
         </p>
+
+        <ServerUrlField />
       </div>
     </div>
   );
